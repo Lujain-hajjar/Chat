@@ -1,0 +1,270 @@
+/* Header.css */
+.Search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  gap: 20px;
+}
+
+.grid-split-input {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 25px;
+  border: 1px solid #ddd;
+  padding: 5px;
+  width: 50%;
+  min-width: 300px;
+  flex-shrink: 0;
+}
+
+.category-select {
+  border: none;
+  padding: 8px 12px;
+  background: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #666;
+  width: 120px;
+  border-radius: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.category-select:hover {
+  background-color: #f8f9fa;
+}
+
+.category-select:focus {
+  background-color: #f0f0f0;
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 20px;
+  background: #ddd;
+  flex-shrink: 0;
+}
+
+.text-input {
+  border: none;
+  padding: 8px 12px;
+  outline: none;
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+}
+
+.text-input::placeholder {
+  color: #999;
+}
+
+.icons-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.icon-btn:hover {
+  background-color: #f0f0f0;
+  color: #333;
+  transform: translateY(-1px);
+}
+
+.notification-btn {
+  position: relative;
+}
+
+.notification-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: #ff4757;
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.user-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e9ecef;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.user-avatar:hover {
+  border-color: #007bff;
+  transform: scale(1.05);
+}
+
+.user-image-skeleton {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+.user-image-error {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ff4757;
+  color: #ff4757;
+  font-size: 14px;
+}
+
+.user-info-tooltip {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  padding: 20px;
+  min-width: 250px;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.user-profile:hover .user-info-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.tooltip-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.tooltip-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #007bff;
+}
+
+.tooltip-details h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tooltip-details p {
+  margin: 0 0 3px 0;
+  color: #666;
+  font-size: 13px;
+}
+
+.user-email {
+  color: #999 !important;
+  font-size: 12px !important;
+}
+
+.menu-btn {
+  margin-left: 5px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* تحسينات للشاشات الصغيرة */
+@media (max-width: 768px) {
+  .Search {
+    padding: 10px 15px;
+    gap: 15px;
+  }
+  
+  .grid-split-input {
+    width: 60%;
+    min-width: 250px;
+  }
+  
+  .icons-container {
+    gap: 10px;
+    min-width: 150px;
+  }
+  
+  .user-info-tooltip {
+    right: -50px;
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .Search {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  
+  .grid-split-input {
+    width: 100%;
+    min-width: auto;
+    order: 2;
+  }
+  
+  .icons-container {
+    width: 100%;
+    justify-content: center;
+    border-left: none;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    order: 1;
+  }
+}

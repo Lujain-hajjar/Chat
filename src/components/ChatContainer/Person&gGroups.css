@@ -1,0 +1,14 @@
+.person-container .active,.groups-container .active{
+    background-color: #f0eefb;
+    position: relative;
+}
+
+.groups-container .active::before , .person-container .active::before{
+    position: absolute;
+    content: " ";
+    width: 2px;
+    height: 100%;
+    background-color: #7f6ddc;
+    top: 0;
+    left: 0;
+}
